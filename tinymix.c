@@ -362,7 +362,7 @@ static int tinymix_set_value(struct mixer *mixer, const char *control,
 
     if (type == MIXER_CTL_TYPE_BYTE) {
         tinymix_set_byte_ctl(ctl, values, num_values);
-        return ENOENT;
+        return 0;
     }
 
     if (isnumber(values[0])) {

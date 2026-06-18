@@ -1392,6 +1392,8 @@ int pcm_set_sw_config(struct pcm *pcm, const struct pcm_config *config)
             pcm->config.avail_min = sparams.avail_min = 1;
     } else {
         pcm->config.avail_min = sparams.avail_min = config->avail_min;
+        if (pcm->mmap_control)
+            pcm->mmap_control->avail_min = pcm->config.avail_min;
     }
 
     sparams.xfer_align = pcm->config.period_size / 2; /* needed for old kernels */
